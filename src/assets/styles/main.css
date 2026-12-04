@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream: #faf3e4;
+  --color-cream-rgb: 250 243 228;
+  --color-cream-soft: #f2e4c7;
+  --color-cream-soft-rgb: 242 228 199;
+  --color-cream-elevated: #fffaf0;
+  --color-cream-elevated-rgb: 255 250 240;
+  --color-sage: #273c1a;
+  --color-sage-rgb: 39 60 26;
+  --color-sage-dark: #192810;
+  --color-sage-dark-rgb: 25 40 16;
+  --color-sage-light: #e6ece0;
+  --color-sage-light-rgb: 230 236 224;
+  --color-gold: #c89b3c;
+  --color-gold-rgb: 200 155 60;
+  --color-gold-dark: #614308;
+  --color-gold-dark-rgb: 97 67 8;
+  --color-gold-light: #f4e2b2;
+  --color-gold-light-rgb: 244 226 178;
+  --color-ink: #1c2315;
+  --color-ink-rgb: 28 35 21;
+  --color-ink-muted: #3f4933;
+  --color-ink-muted-rgb: 63 73 51;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-sage-dark);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-sage-dark);
+    color: var(--color-ink);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.invitation-locked,
+  body.invitation-locked {
+    overflow: hidden;
+    height: 100dvh;
+    overscroll-behavior: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 0.75rem;
+}
+
+.safe-top {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.bottom-nav-offset {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Scheherazade New', serif;
+  line-height: 2.55;
+  letter-spacing: 0;
+}
+
+/* Mencegah kilatan animasi sebelum GSAP siap */
+.js-reveal-pending {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
