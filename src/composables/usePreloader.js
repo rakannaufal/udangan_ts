@@ -39,10 +39,15 @@ function loadAudioMetadata(src) {
 
     const audio = new Audio()
     let settled = false
+    let timerId = null
 
     const cleanup = () => {
       if (settled) return
       settled = true
+      if (timerId) {
+        window.clearTimeout(timerId)
+        timerId = null
+      }
       audio.removeEventListener('loadedmetadata', cleanup)
       audio.removeEventListener('canplay', cleanup)
       audio.removeEventListener('error', cleanup)
@@ -50,6 +55,7 @@ function loadAudioMetadata(src) {
       resolve()
     }
 
+    timerId = window.setTimeout(cleanup, 2500)
     audio.preload = 'metadata'
     audio.addEventListener('loadedmetadata', cleanup, { once: true })
     audio.addEventListener('canplay', cleanup, { once: true })

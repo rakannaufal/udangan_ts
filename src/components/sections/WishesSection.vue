@@ -158,7 +158,7 @@
             minlength="3"
             maxlength="300"
             required
-            placeholder="Tuliskan ucapan serta doa untuk Teza & Salsabila..."
+            placeholder="Tuliskan ucapan serta doa untuk Teza & Caca..."
             class="mt-1.5 w-full resize-none rounded-xl border border-gold/45 bg-cream px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-muted/60 focus:border-sage focus:bg-white focus:outline-none"
           />
         </div>

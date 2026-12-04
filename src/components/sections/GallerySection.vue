@@ -28,7 +28,7 @@
       >
         <img
           :src="item.src"
-          :alt="item.alt || `Galeri pernikahan Teza dan Salsabila ${index + 1}`"
+          :alt="item.alt || `Galeri pernikahan Teza dan Caca ${index + 1}`"
           :width="item.width || 800"
           :height="item.height || 1000"
           loading="lazy"

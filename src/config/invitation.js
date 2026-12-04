@@ -1,12 +1,12 @@
 /**
- * Konfigurasi terpusat data undangan pernikahan Teza & Salsabila.
+ * Konfigurasi terpusat data undangan pernikahan Teza & Caca.
  * Ubah data acara, alamat presisi, media opsional, serta rekening di file ini
  * tanpa perlu menyentuh file komponen Vue.
  */
 export const invitationConfig = {
   couple: {
     monogram: 'T & S',
-    title: 'Teza & Salsabila',
+    title: 'Teza & Caca',
     subtitle: 'Undangan Pernikahan',
     eventDateShort: 'Ahad, 24 Januari 2027',
     // Opsional: isi dengan path WebP foto pasangan untuk ditampilkan di Cover
@@ -28,12 +28,12 @@ export const invitationConfig = {
 
   bride: {
     fullName: 'Salsabila Zahira',
-    shortName: 'Salsabila',
+    shortName: 'Caca',
     relationLabel: 'Putri dari',
     father: 'Bapak Syamsuri',
     mother: 'Ibu Rasimah',
     // Opsional: foto mempelai wanita (format WebP disarankan)
-    // Contoh: '/images/salsabila.webp'
+    // Contoh: '/images/caca.webp'
     photo: '',
   },
 
@@ -84,10 +84,10 @@ export const invitationConfig = {
       title: 'Resepsi Pernikahan',
       day: 'Ahad',
       date: '24 Januari 2027',
-      // Alternatif jika waktu Zuhur lebih lambat: '13.00 s.d. 16.00 WIB'
-      time: '12.30 s.d. 15.30 WIB',
-      startIso: '2027-01-24T12:30:00+07:00',
-      endIso: '2027-01-24T15:30:00+07:00',
+      // Alternatif awal sebelum penyesuaian Zuhur: '12.30 s.d. 15.30 WIB'
+      time: '13.00 s.d. 16.00 WIB',
+      startIso: '2027-01-24T13:00:00+07:00',
+      endIso: '2027-01-24T16:00:00+07:00',
       venueName: 'Gedung Poltekkes',
       address:
         'Gedung Poltekkes, Jalan Melur No.102, Harjosari, Sukajadi, Pekanbaru, Riau',
@@ -147,7 +147,7 @@ export const invitationConfig = {
     // Opsional QRIS: isi objek seperti contoh di bawah jika menggunakan QRIS.
     // qris: {
     //   image: '/images/qris-amplop.webp',
-    //   label: 'QRIS a.n. Teza & Salsabila',
+    //   label: 'QRIS a.n. Teza & Caca',
     //   width: 600,
     //   height: 600,
     // },
@@ -160,20 +160,23 @@ export const invitationConfig = {
     number: '',
     buttonLabel: 'Hubungi Keluarga via WhatsApp',
     defaultMessage:
-      "Assalamu'alaikum, saya ingin mengonfirmasi kehadiran pada pernikahan Teza & Salsabila.",
+      "Assalamu'alaikum, saya ingin mengonfirmasi kehadiran pada pernikahan Teza & Caca.",
   },
 
   // Opsional: Musik latar (tombol musik & autoplay pasca-klik tersembunyi jika src kosong '').
   audio: {
     // Simpan berkas audio MP3/M4A ringan (< 1.5 MB) di folder public/audio/
-    // Contoh: '/audio/instrumen-islami.mp3'
-    src: '',
-    title: 'Instrumen Latar Pernikahan',
+    // "Amantu Billahi" (vokal saja), Mohamed Absolution, CC0 1.0:
+    // https://archive.org/details/background-nasheed-1
+    src: '/audio/nasyid-latar-islami.mp3',
+    title: 'Nasyid Latar Islami',
   },
 
   turutMengundang: [
     'Keluarga Tengku Zaikamar (Rahimahullah)',
     'Keluarga M. Yunus Aceh (Rahimahullah)',
+    'Muhammad (Rahimahullah)',
+    'Masudi (Rahimahullah)',
   ],
 
   closing: {
@@ -187,7 +190,7 @@ export const invitationConfig = {
       'Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta semoga Allah mempersatukan kalian berdua dalam kebaikan.',
     salam: "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
     signOffPrefix: 'Kami yang berbahagia,',
-    signOffCouple: 'Teza & Salsabila',
+    signOffCouple: 'Teza & Caca',
     signOffSuffix: 'beserta keluarga',
   },
 

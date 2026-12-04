@@ -1,3 +1,5 @@
+import { invitationConfig } from '@/config/invitation'
+
 /**
  * Utilitas pembentuk tautan Google Calendar & berkas .ics (zona waktu Asia/Jakarta).
  */
@@ -33,10 +35,11 @@ function escapeIcsText(text) {
 export function buildGoogleCalendarUrl(event) {
   const start = toJakartaParts(event.startIso)
   const end = toJakartaParts(event.endIso)
+  const coupleTitle = invitationConfig.couple.title || 'Teza & Caca'
 
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: `${event.title} — Teza & Salsabila`,
+    text: `${event.title} — ${coupleTitle}`,
     dates: `${start}/${end}`,
     details: event.calendarDescription || '',
     location: event.address || '',
@@ -49,6 +52,7 @@ export function buildGoogleCalendarUrl(event) {
 export function buildIcsContent(event) {
   const start = toJakartaParts(event.startIso)
   const end = toJakartaParts(event.endIso)
+  const coupleTitle = invitationConfig.couple.title || 'Teza & Caca'
   const nowUtc =
     new Date()
       .toISOString()
@@ -58,7 +62,7 @@ export function buildIcsContent(event) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Undangan Teza & Salsabila//ID',
+    `PRODID:-//Undangan ${escapeIcsText(coupleTitle)}//ID`,
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VTIMEZONE',
@@ -71,11 +75,11 @@ export function buildIcsContent(event) {
     'END:STANDARD',
     'END:VTIMEZONE',
     'BEGIN:VEVENT',
-    `UID:${event.id}-teza-salsabila@undangan`,
+    `UID:${event.id}-teza-caca@undangan`,
     `DTSTAMP:${nowUtc}`,
     `DTSTART;TZID=Asia/Jakarta:${start}`,
     `DTEND;TZID=Asia/Jakarta:${end}`,
-    `SUMMARY:${escapeIcsText(`${event.title} — Teza & Salsabila`)}`,
+    `SUMMARY:${escapeIcsText(`${event.title} — ${coupleTitle}`)}`,
     `DESCRIPTION:${escapeIcsText(event.calendarDescription)}`,
     `LOCATION:${escapeIcsText(event.address)}`,
     'STATUS:CONFIRMED',
@@ -93,7 +97,7 @@ export function downloadIcsFile(event) {
 
   const link = document.createElement('a')
   link.href = url
-  link.download = `${event.id}-teza-salsabila.ics`
+  link.download = `${event.id}-teza-caca.ics`
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)
