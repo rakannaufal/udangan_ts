@@ -5,7 +5,7 @@
  */
 export const invitationConfig = {
   couple: {
-    monogram: 'T & S',
+    monogram: 'T & C',
     title: 'Teza & Caca',
     subtitle: 'Undangan Pernikahan',
     eventDateShort: 'Ahad, 24 Januari 2027',
@@ -16,7 +16,7 @@ export const invitationConfig = {
   },
 
   groom: {
-    fullName: 'Muhammad Teza Taufik',
+    fullName: 'Muhammad Teza Taufik, S.E.',
     shortName: 'Teza',
     relationLabel: 'Putra dari',
     father: 'Bapak Anajmi',
@@ -27,7 +27,7 @@ export const invitationConfig = {
   },
 
   bride: {
-    fullName: 'Salsabila Zahira',
+    fullName: 'Salsabila Zahira, S.E.',
     shortName: 'Caca',
     relationLabel: 'Putri dari',
     father: 'Bapak Syamsuri',
@@ -175,8 +175,8 @@ export const invitationConfig = {
   turutMengundang: [
     'Keluarga Tengku Zaikamar (Rahimahullah)',
     'Keluarga M. Yunus Aceh (Rahimahullah)',
-    'Muhammad (Rahimahullah)',
-    'Masudi (Rahimahullah)',
+    'Keluarga Muhammad (Rahimahullah)',
+    'Keluarga Masudi (Rahimahullah)',
   ],
 
   closing: {
@@ -197,6 +197,8 @@ export const invitationConfig = {
   wishes: {
     pageSize: 10,
     cooldownSeconds: 60,
+    opensAt: '2027-01-17T00:00:00+07:00',
+    opensAtLabel: 'Ahad, 17 Januari 2027 pukul 00.00 WIB (H-7)',
   },
 
   credit: {

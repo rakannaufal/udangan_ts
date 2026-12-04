@@ -42,7 +42,7 @@ Beberapa hal yang disarankan untuk diperiksa ulang sebelum tautan undangan dibag
 2. **Teks Arab Ayat & Doa:** Periksa kembali lafaz Arab QS. Ar-Rum ayat 21 bersama mushaf Al-Qur'an cetak agar seluruh huruf dan harakat dipastikan tepat.
 3. **Titik Peta Lokasi:** Ganti tautan peta dengan tautan berbagi resmi dari Google Maps bila ingin memastikan titik gedung paling akurat.
 4. **Foto, Murottal & Amplop Digital:** QS. Ar-Rum ayat 21 dibacakan Mishary Alafasy dari EveryAyah saat pengunjung menyalakan tombol musik. Rekaman streaming tidak disertakan dalam repo; status lisensinya tidak dinyatakan secara jelas. Isi data foto maupun rekening/QRIS bila ingin menampilkannya, atau biarkan kosong bila ingin bagian tersebut tetap tersembunyi.
-5. **Buku Tamu Ucapan Online:** Agar ucapan setiap tamu tersimpan terpusat dan dapat dibaca dari perangkat mana saja, sambungkan ke Supabase menggunakan contoh pengaturan pada `.env.example` dan panduan tabel di `supabase/schema.sql`.
+5. **Buku Tamu Ucapan Online:** Salin `.env.example` ke `.env.local`, isi `VITE_SUPABASE_PUBLISHABLE_KEY` dari proyek Supabase, lalu terapkan `supabase/migrations/20261204092859_open_wishes_seven_days_before_event.sql` pada proyek yang tabel `wishes`-nya sudah tersedia. Untuk instalasi baru, jalankan `supabase/schema.sql`. Pengiriman ucapan dan RSVP dibuka pada 17 Januari 2027 pukul 00.00 WIB (H-7); pembatasan juga ditegakkan oleh RLS di database. Atur variabel yang sama pada environment hosting sebelum deploy.
 
 ---
 

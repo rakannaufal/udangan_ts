@@ -12,7 +12,7 @@ export function useAudioPlayer(audioSrc) {
     if (!hasAudio.value || typeof window === 'undefined') return null
     if (!audioInstance) {
       audioInstance = new Audio(audioSrc.trim())
-      audioInstance.loop = true
+      audioInstance.loop = false
       audioInstance.preload = 'metadata'
       audioInstance.volume = 0.65
 

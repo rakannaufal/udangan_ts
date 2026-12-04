@@ -36,7 +36,15 @@
     </div>
 
     <!-- Form RSVP & Ucapan -->
-    <MalayCardFrame class="mt-6" :with-crest="false">
+    <p
+      v-if="!isOpen"
+      class="mt-6 rounded-2xl border border-gold/35 bg-cream-elevated px-5 py-4 text-center text-[13px] leading-relaxed text-ink-muted"
+      role="status"
+    >
+      Ucapan dan konfirmasi kehadiran akan dibuka<br />
+      <strong class="font-semibold text-sage-dark">{{ opensAtLabel }}</strong>
+    </p>
+    <MalayCardFrame v-else class="mt-6" :with-crest="false">
       <form
         @submit.prevent="handleSubmit"
         novalidate
@@ -276,6 +284,7 @@
 import { ref, computed } from 'vue'
 import MalayCardFrame from '@/components/ornaments/MalayCardFrame.vue'
 import { useWishes } from '@/composables/useWishes'
+import { invitationConfig } from '@/config/invitation'
 import { useToast } from '@/composables/useToast'
 import {
   maskPublicName,
@@ -285,12 +294,14 @@ import {
 } from '@/utils/formatters'
 
 const { showToast } = useToast()
+const opensAtLabel = invitationConfig.wishes.opensAtLabel
 
 const {
   wishes,
   isLoadingInitial,
   isLoadingMore,
   isSubmitting,
+  isOpen,
   fetchError,
   submitError,
   hasMore,

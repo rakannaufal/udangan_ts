@@ -1,14 +1,33 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { invitationConfig } from '@/config/invitation'
 import { supabase, isSupabaseConfigured } from '@/lib/supabase'
+import { isWishSubmissionOpen } from '@/utils/wishesAvailability'
 
-const LOCAL_STORAGE_KEY = 'undangan_wishes_local_v2'
-const LEGACY_DEMO_KEY = 'undangan_demo_wishes_v1'
 const COOLDOWN_STORAGE_KEY = 'undangan_wish_last_submit_v1'
 
 export function useWishes() {
   const pageSize = invitationConfig.wishes.pageSize || 10
   const cooldownSeconds = invitationConfig.wishes.cooldownSeconds || 60
+  const opensAt = invitationConfig.wishes.opensAt
+  const isOpen = ref(isWishSubmissionOpen(opensAt))
+  const isBackendUnavailable =
+    import.meta.env.PROD && (!isSupabaseConfigured || !supabase)
+  let opensAtClock = null
+
+  function syncOpenState() {
+    isOpen.value = isWishSubmissionOpen(opensAt)
+    if (isOpen.value && opensAtClock) {
+      window.clearInterval(opensAtClock)
+      opensAtClock = null
+    }
+  }
+
+  function startOpenStateClock() {
+    syncOpenState()
+    if (!isOpen.value && !opensAtClock) {
+      opensAtClock = window.setInterval(syncOpenState, 1000)
+    }
+  }
 
   const wishes = ref([])
   const isLoadingInitial = ref(true)
@@ -65,33 +84,6 @@ export function useWishes() {
     startCooldownClock()
   }
 
-  function readLocalWishes() {
-    try {
-      window.localStorage.removeItem(LEGACY_DEMO_KEY)
-      const stored = window.localStorage.getItem(LOCAL_STORAGE_KEY)
-      if (stored) {
-        const parsed = JSON.parse(stored)
-        if (Array.isArray(parsed)) return parsed
-      }
-    } catch {
-      // Kembalikan array kosong bila storage gagal dibaca
-    }
-    return []
-  }
-
-  function writeLocalWishes(items) {
-    try {
-      window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items))
-    } catch {
-      // Abaikan jika storage penuh
-    }
-  }
-
-  function computeLocalCounts(allItems) {
-    totalCount.value = allItems.length
-    hadirCount.value = allItems.filter((item) => item.attendance === 'hadir').length
-  }
-
   async function fetchSupabaseCounts() {
     const [totalRes, hadirRes] = await Promise.all([
       supabase
@@ -118,14 +110,24 @@ export function useWishes() {
     fetchError.value = ''
     currentOffset = 0
 
+    if (isBackendUnavailable) {
+      wishes.value = []
+      hasMore.value = false
+      hadirCount.value = 0
+      totalCount.value = 0
+      fetchError.value =
+        'Ucapan daring belum terhubung. Pengelola perlu mengatur VITE_SUPABASE_PUBLISHABLE_KEY dan menerapkan migrasi Supabase.'
+      isLoadingInitial.value = false
+      return
+    }
+
     if (!isSupabaseConfigured || !supabase) {
-      const localItems = readLocalWishes().sort(
-        (a, b) => new Date(b.created_at) - new Date(a.created_at)
-      )
-      wishes.value = localItems.slice(0, pageSize)
-      currentOffset = wishes.value.length
-      hasMore.value = localItems.length > currentOffset
-      computeLocalCounts(localItems)
+      wishes.value = []
+      hasMore.value = false
+      hadirCount.value = 0
+      totalCount.value = 0
+      fetchError.value =
+        'Ucapan daring belum terhubung. Pengelola perlu mengatur VITE_SUPABASE_PUBLISHABLE_KEY dan menerapkan migrasi Supabase.'
       isLoadingInitial.value = false
       return
     }
@@ -159,14 +161,20 @@ export function useWishes() {
     isLoadingMore.value = true
     fetchError.value = ''
 
+    if (isBackendUnavailable) {
+      fetchError.value =
+        'Ucapan daring belum terhubung. Pengelola perlu mengatur VITE_SUPABASE_PUBLISHABLE_KEY dan menerapkan migrasi Supabase.'
+      wishes.value = []
+      hasMore.value = false
+      isLoadingMore.value = false
+      return
+    }
+
     if (!isSupabaseConfigured || !supabase) {
-      const localItems = readLocalWishes().sort(
-        (a, b) => new Date(b.created_at) - new Date(a.created_at)
-      )
-      const nextSlice = localItems.slice(currentOffset, currentOffset + pageSize)
-      wishes.value = [...wishes.value, ...nextSlice]
-      currentOffset = wishes.value.length
-      hasMore.value = localItems.length > currentOffset
+      fetchError.value =
+        'Ucapan daring belum terhubung. Pengelola perlu mengatur VITE_SUPABASE_PUBLISHABLE_KEY dan menerapkan migrasi Supabase.'
+      wishes.value = []
+      hasMore.value = false
       isLoadingMore.value = false
       return
     }
@@ -199,6 +207,18 @@ export function useWishes() {
 
     if (String(honeypot || '').trim() !== '') {
       return { ok: true, isSpam: true }
+    }
+
+    syncOpenState()
+    if (!isOpen.value) {
+      submitError.value = `Ucapan & konfirmasi kehadiran baru dapat dikirim mulai ${invitationConfig.wishes.opensAtLabel}.`
+      return { ok: false, error: submitError.value, code: 'WISHES_CLOSED_UNTIL_H7' }
+    }
+
+    if (isBackendUnavailable) {
+      submitError.value =
+        'Pengiriman ucapan daring belum tersedia. Pengelola perlu menyelesaikan konfigurasi Supabase terlebih dahulu.'
+      return { ok: false, error: submitError.value, code: 'SUPABASE_NOT_CONFIGURED' }
     }
 
     syncCooldown()
@@ -246,51 +266,39 @@ export function useWishes() {
     currentOffset += 1
 
     if (!isSupabaseConfigured || !supabase) {
-      const savedItem = {
-        ...optimisticItem,
-        id: `local-${Date.now()}`,
-        isOptimistic: false,
+      wishes.value = wishes.value.filter((wish) => wish.id !== tempId)
+      totalCount.value = Math.max(0, totalCount.value - 1)
+      if (validAttendance === 'hadir') {
+        hadirCount.value = Math.max(0, hadirCount.value - 1)
       }
-      wishes.value = wishes.value.map((w) => (w.id === tempId ? savedItem : w))
-      const allItems = [
-        savedItem,
-        ...readLocalWishes().filter((w) => w.id !== savedItem.id),
-      ]
-      writeLocalWishes(allItems)
-      computeLocalCounts(allItems)
-      markSubmittedNow()
+      currentOffset = Math.max(0, currentOffset - 1)
+      submitError.value =
+        'Pengiriman gagal: Supabase belum terhubung. Pengelola perlu mengatur VITE_SUPABASE_PUBLISHABLE_KEY dan menerapkan migrasi.'
       isSubmitting.value = false
-      return { ok: true }
+      return { ok: false, error: submitError.value, code: 'SUPABASE_NOT_CONFIGURED' }
     }
 
     try {
       const { data, error } = await supabase
         .from('wishes')
-        .insert([
-          {
-            name: cleanName,
-            message: cleanMessage,
-            attendance: validAttendance,
-            is_visible: true,
-          },
-        ])
+        .insert({
+          name: cleanName,
+          message: cleanMessage,
+          attendance: validAttendance,
+          is_visible: true,
+        })
         .select('id, name, message, attendance, created_at')
         .single()
 
       if (error) throw error
 
-      if (data) {
-        wishes.value = wishes.value.map((w) => (w.id === tempId ? data : w))
-      } else {
-        wishes.value = wishes.value.map((w) =>
-          w.id === tempId ? { ...w, isOptimistic: false } : w
-        )
-      }
+      if (!data) throw new Error('WISH_SUBMISSION_EMPTY_RESPONSE')
+      wishes.value = wishes.value.map((wish) => (wish.id === tempId ? data : wish))
 
       markSubmittedNow()
       return { ok: true }
     } catch {
-      wishes.value = wishes.value.filter((w) => w.id !== tempId)
+      wishes.value = wishes.value.filter((wish) => wish.id !== tempId)
       totalCount.value = Math.max(0, totalCount.value - 1)
       if (validAttendance === 'hadir') {
         hadirCount.value = Math.max(0, hadirCount.value - 1)
@@ -309,6 +317,7 @@ export function useWishes() {
 
   onMounted(() => {
     startCooldownClock()
+    startOpenStateClock()
     loadInitial()
   })
 
@@ -317,6 +326,10 @@ export function useWishes() {
       window.clearInterval(cooldownTimer)
       cooldownTimer = null
     }
+    if (opensAtClock) {
+      window.clearInterval(opensAtClock)
+      opensAtClock = null
+    }
   })
 
   return {
@@ -324,6 +337,7 @@ export function useWishes() {
     isLoadingInitial,
     isLoadingMore,
     isSubmitting,
+    isOpen,
     fetchError,
     submitError,
     hasMore,

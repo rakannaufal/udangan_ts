@@ -10,26 +10,62 @@ create table if not exists public.wishes (
   created_at timestamptz not null default now()
 );
 
--- Indeks untuk mempercepat urutan terbaru dan ringkasan kehadiran
 create index if not exists idx_wishes_visible_created_at
   on public.wishes (is_visible, created_at desc);
 
 alter table public.wishes enable row level security;
 
--- Pastikan peran anon memiliki izin membaca dan menambah pada API publik
+-- Guests may read visible wishes and submit after H-7 only.
+revoke all on table public.wishes from public, anon, authenticated;
 grant select, insert on public.wishes to anon;
+
+drop policy if exists "anon dapat membaca ucapan yang tampil" on public.wishes;
+drop policy if exists "anon hanya dapat membaca ucapan yang tampil" on public.wishes;
+drop policy if exists "anon dapat menambah ucapan" on public.wishes;
+drop policy if exists "anon dapat menambah ucapan mulai H-7" on public.wishes;
+drop policy if exists "anon hanya dapat menambah ucapan mulai H-7" on public.wishes;
 
 create policy "anon dapat membaca ucapan yang tampil"
   on public.wishes
+  as permissive
   for select
   to anon
   using (is_visible = true);
 
-create policy "anon dapat menambah ucapan"
+create policy "anon hanya dapat membaca ucapan yang tampil"
   on public.wishes
+  as restrictive
+  for select
+  to anon
+  using (is_visible = true);
+
+create policy "anon dapat menambah ucapan mulai H-7"
+  on public.wishes
+  as permissive
   for insert
   to anon
-  with check (is_visible = true);
+  with check (
+    is_visible = true
+    and statement_timestamp() >= timestamptz '2027-01-16 17:00:00+00'
+  );
 
--- Tanpa policy update/delete: tamu tidak bisa mengubah atau menghapus ucapan.
--- Moderasi: pemilik cukup mengubah kolom is_visible = false melalui Table Editor di dashboard Supabase.
+-- Restrictive policy prevents another permissive policy from bypassing H-7.
+create policy "anon hanya dapat menambah ucapan mulai H-7"
+  on public.wishes
+  as restrictive
+  for insert
+  to anon
+  with check (
+    is_visible = true
+    and statement_timestamp() >= timestamptz '2027-01-16 17:00:00+00'
+  );
+
+comment on table public.wishes is
+  'Public wedding wishes and RSVP. Anonymous inserts open 2027-01-17 00:00 Asia/Jakarta.';
+
+comment on policy "anon hanya dapat menambah ucapan mulai H-7" on public.wishes is
+  'Database-enforced opening time: 2027-01-17 00:00 Asia/Jakarta.';
+
+-- Tanpa policy UPDATE/DELETE: tamu tidak bisa mengubah atau menghapus ucapan.
+-- Moderasi dapat menyembunyikan ucapan dengan mengubah is_visible melalui dashboard.
+-- Untuk instalasi yang tabelnya sudah ada, jalankan migration H-7 di direktori migrations.
