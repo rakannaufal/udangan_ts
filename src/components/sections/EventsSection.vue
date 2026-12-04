@@ -23,39 +23,6 @@
         :with-crest="false"
       >
         <article class="p-6 text-center">
-          <div
-            class="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/65 bg-sage text-gold-light"
-            aria-hidden="true"
-          >
-            <svg
-              v-if="event.id === 'akad'"
-              viewBox="0 0 24 24"
-              class="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8L12 3z" />
-            </svg>
-            <svg
-              v-else
-              viewBox="0 0 24 24"
-              class="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <line x1="16" y1="3" x2="16" y2="7" />
-              <line x1="8" y1="3" x2="8" y2="7" />
-              <line x1="3" y1="11" x2="21" y2="11" />
-            </svg>
-          </div>
-
           <h3 class="font-display text-[1.75rem] font-bold text-sage-dark">
             {{ event.title }}
           </h3>

@@ -27,7 +27,7 @@ Website undangan pernikahan digital bernuansa **Islami & Adat Melayu** untuk per
 - **Hitung Mundur & Pengingat Kalender:** Menampilkan waktu menuju hari akad serta tombol praktis untuk menyimpan jadwal Akad maupun Resepsi langsung ke kalender ponsel.
 - **Peta Lokasi:** Tamu dapat melihat peta secara langsung, membuka penunjuk arah di Google Maps, atau menyalin alamat lengkap dengan sekali sentuh.
 - **Ucapan, Doa & Kehadiran:** Tamu dapat menuliskan doa restu dan memilih status kehadiran. Tersedia pula pilihan untuk **menyamarkan nama** bila pengirim tidak ingin nama lengkapnya tampil secara terbuka.
-- **Musik Latar Islami:** Dilengkapi lantunan nasyid vokal tanpa alat musik, dapat dinyalakan atau dibisukan kapan saja lewat tombol musik di pojok bawah. Sumber audio berlisensi CC0 1.0: [Mohamed Absolution — Amantu Billahi](https://archive.org/details/background-nasheed-1).
+- **Murottal Latar:** QS. Ar-Rum ayat 21, dibacakan Mishary Rashid Alafasy. Audio dapat dinyalakan atau dibisukan melalui tombol musik. Sumber streaming: [EveryAyah](https://everyayah.com/data/Alafasy_128kbps/030021.mp3) ([situs](https://everyayah.com/)). Rekaman tidak disertakan dalam repo; status lisensinya tidak dinyatakan secara jelas.
 - **Bagian Opsional (Otomatis Tersembunyi Bila Kosong):** Foto mempelai, galeri foto, amplop digital (nomor rekening/QRIS), dan tombol kontak WhatsApp hanya tampil jika datanya diisi.
 
 ---
@@ -41,7 +41,7 @@ Beberapa hal yang disarankan untuk diperiksa ulang sebelum tautan undangan dibag
 1. **Jam Resepsi:** Sudah diatur pukul **13.00 s.d. 16.00 WIB**. Dapat disesuaikan kembali sewaktu-waktu dari berkas data jika ada perubahan jadwal.
 2. **Teks Arab Ayat & Doa:** Periksa kembali lafaz Arab QS. Ar-Rum ayat 21 bersama mushaf Al-Qur'an cetak agar seluruh huruf dan harakat dipastikan tepat.
 3. **Titik Peta Lokasi:** Ganti tautan peta dengan tautan berbagi resmi dari Google Maps bila ingin memastikan titik gedung paling akurat.
-4. **Foto, Musik & Amplop Digital:** Musik latar Islami sudah aktif otomatis. Isi data foto maupun rekening/QRIS bila ingin menampilkannya, atau biarkan kosong bila ingin bagian tersebut tetap tersembunyi.
+4. **Foto, Murottal & Amplop Digital:** QS. Ar-Rum ayat 21 dibacakan Mishary Alafasy dari EveryAyah saat pengunjung menyalakan tombol musik. Rekaman streaming tidak disertakan dalam repo; status lisensinya tidak dinyatakan secara jelas. Isi data foto maupun rekening/QRIS bila ingin menampilkannya, atau biarkan kosong bila ingin bagian tersebut tetap tersembunyi.
 5. **Buku Tamu Ucapan Online:** Agar ucapan setiap tamu tersimpan terpusat dan dapat dibaca dari perangkat mana saja, sambungkan ke Supabase menggunakan contoh pengaturan pada `.env.example` dan panduan tabel di `supabase/schema.sql`.
 
 ---

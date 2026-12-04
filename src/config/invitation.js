@@ -165,11 +165,11 @@ export const invitationConfig = {
 
   // Opsional: Musik latar (tombol musik & autoplay pasca-klik tersembunyi jika src kosong '').
   audio: {
-    // Simpan berkas audio MP3/M4A ringan (< 1.5 MB) di folder public/audio/
-    // "Amantu Billahi" (vokal saja), Mohamed Absolution, CC0 1.0:
-    // https://archive.org/details/background-nasheed-1
-    src: '/audio/nasyid-latar-islami.mp3',
-    title: 'Nasyid Latar Islami',
+    // Murottal QS. Ar-Rum ayat 21, Mishary Rashid Alafasy.
+    // Stream directly from EveryAyah; do not redistribute the recording.
+    // https://everyayah.com/data/Alafasy_128kbps/030021.mp3
+    src: 'https://www.everyayah.com/data/Alafasy_128kbps/030021.mp3',
+    title: 'QS. Ar-Rum: 21 — Mishary Alafasy',
   },
 
   turutMengundang: [
