@@ -29,12 +29,15 @@
           <p class="mt-2 text-[13px] leading-[1.7] text-ink-muted">
             “{{ closing.prayerTranslation }}”
           </p>
+           <p class="mt-2 text-[13px] leading-[1.7] text-ink-muted">
+            {{ closing.prayerIndo }}
+          </p>
         </div>
       </MalayCardFrame>
    <p class="mt-8 font-display text-[1.45rem] font-bold text-sage-dark">
         {{ closing.salamArabic }}
       </p>
-      <p class="mt-8 font-display text-[1.45rem] font-bold text-sage-dark">
+      <p class="mt-8 font-display text-[1.25rem] font-bold text-sage-dark">
         {{ closing.salam }}
       </p>
 

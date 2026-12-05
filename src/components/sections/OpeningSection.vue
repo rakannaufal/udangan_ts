@@ -23,7 +23,7 @@
 
       <h2
         id="heading-pembuka"
-        class="mt-3 font-display text-[1.65rem] font-bold leading-snug text-sage-dark"
+        class="mt-3 font-display text-[1.25rem] font-bold leading-snug text-sage-dark"
       >
         {{ opening.salam }}
       </h2>
