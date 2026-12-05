@@ -31,7 +31,9 @@
           </p>
         </div>
       </MalayCardFrame>
-
+   <p class="mt-8 font-display text-[1.45rem] font-bold text-sage-dark">
+        {{ closing.salamArabic }}
+      </p>
       <p class="mt-8 font-display text-[1.45rem] font-bold text-sage-dark">
         {{ closing.salam }}
       </p>

@@ -40,7 +40,7 @@ export const invitationConfig = {
   opening: {
     basmalahArabic: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',
     basmalahLatin: 'Bismillahirrahmanirrahim',
-    salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+    salam: "Assalamu'alaikum Wa Rahmatullahi Wabarakatuh",
     message:
       'Dengan memohon rahmat dan ridho Allah Subhanahu wa Ta’ala, kami bermaksud menyelenggarakan akad nikah dan resepsi pernikahan putra-putri kami. Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.',
   },
@@ -188,7 +188,8 @@ export const invitationConfig = {
       "Baarakallahu laka wa baaraka 'alaika wa jama'a bainakuma fii khair",
     prayerTranslation:
       'Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta semoga Allah mempersatukan kalian berdua dalam kebaikan.',
-    salam: "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
+    salamArabic: "جَزَاكُمُ الله خَيرًا",  
+    salam: "Assalamu'alaikum Wa Rahmatullahi Wabarakatuh",
     signOffPrefix: 'Kami yang berbahagia,',
     signOffCouple: 'Teza & Caca',
     signOffSuffix: 'beserta keluarga',
