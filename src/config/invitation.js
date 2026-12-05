@@ -183,7 +183,7 @@ export const invitationConfig = {
     message:
       'Atas kehadiran serta doa restu yang telah Bapak/Ibu/Saudara/i berikan, kami haturkan terima kasih yang sebesar-besarnya. Semoga Allah Subhanahu wa Ta’ala membalas kebaikan Anda dengan keberkahan yang melimpah.',
     prayerArabic:
-      ' بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْر ',
+      ' اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرِ',
     prayerLatin:
       "Bārakallāhu laka wa bāraka ‘alaika wa jama‘a bainakumā fī khair",
     prayerTranslation:
