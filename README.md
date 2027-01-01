@@ -10,7 +10,7 @@ Website undangan pernikahan digital bernuansa **Islami & Adat Melayu** untuk per
 - **Mempelai Wanita:** Salsabila Zahira — Caca *(Putri dari Bapak Syamsuri & Ibu Rasimah)*
 - **Hari & Tanggal:** Ahad, 24 Januari 2027
 - **Akad Nikah:** Pukul 09.00 WIB s.d. selesai
-- **Resepsi:** Pukul 13.00 s.d. 16.00 WIB
+- **Resepsi:** Pukul 13.00 s.d. 15.30 WIB
 - **Lokasi:** Gedung Poltekkes, Jalan Melur No. 102, Harjosari, Sukajadi, Pekanbaru, Riau
 - **Turut Mengundang:**
   - Keluarga Tengku Zaikamar (Rahimahullah)
@@ -38,7 +38,7 @@ Seluruh teks acara, nama, jam, lokasi, daftar foto, lagu pengiring, nomor rekeni
 
 Beberapa hal yang disarankan untuk diperiksa ulang sebelum tautan undangan dibagikan kepada para tamu:
 
-1. **Jam Resepsi:** Sudah diatur pukul **13.00 s.d. 16.00 WIB**. Dapat disesuaikan kembali sewaktu-waktu dari berkas data jika ada perubahan jadwal.
+1. **Jam Resepsi:** Sudah diatur pukul **13.00 s.d. 15.30 WIB**. Dapat disesuaikan kembali sewaktu-waktu dari berkas data jika ada perubahan jadwal.
 2. **Teks Arab Ayat & Doa:** Periksa kembali lafaz Arab QS. Ar-Rum ayat 21 bersama mushaf Al-Qur'an cetak agar seluruh huruf dan harakat dipastikan tepat.
 3. **Titik Peta Lokasi:** Ganti tautan peta dengan tautan berbagi resmi dari Google Maps bila ingin memastikan titik gedung paling akurat.
 4. **Foto, Murottal & Amplop Digital:** QS. Ar-Rum ayat 21 dibacakan Mishary Alafasy dari EveryAyah saat pengunjung menyalakan tombol musik. Rekaman streaming tidak disertakan dalam repo; status lisensinya tidak dinyatakan secara jelas. Isi data foto maupun rekening/QRIS bila ingin menampilkannya, atau biarkan kosong bila ingin bagian tersebut tetap tersembunyi.

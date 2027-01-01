@@ -84,10 +84,9 @@ export const invitationConfig = {
       title: 'Resepsi Pernikahan',
       day: 'Ahad',
       date: '24 Januari 2027',
-      // Alternatif awal sebelum penyesuaian Zuhur: '12.30 s.d. 15.30 WIB'
-      time: '13.00 s.d. 16.00 WIB',
+      time: '13.00 s.d. 15.30 WIB',
       startIso: '2027-01-24T13:00:00+07:00',
-      endIso: '2027-01-24T16:00:00+07:00',
+      endIso: '2027-01-24T15:30:00+07:00',
       venueName: 'Gedung Poltekkes',
       address:
         'Gedung Poltekkes, Jalan Melur No.102, Harjosari, Sukajadi, Pekanbaru, Riau',
