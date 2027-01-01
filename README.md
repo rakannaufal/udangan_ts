@@ -46,6 +46,12 @@ Beberapa hal yang disarankan untuk diperiksa ulang sebelum tautan undangan dibag
 
 ---
 
+## Tautan Undangan per Tamu
+
+Setiap penerima melihat **Kepada Yth.** dan namanya sebelum menekan **Buka Undangan**. Misalnya, `https://udangantezacaca.vercel.app/#to=Ibu+Sari+%26+Keluarga` menampilkan “Ibu Sari & Keluarga”. Gunakan `+` atau `%20` untuk spasi, `%26` untuk tanda `&`, dan `%2B` untuk tanda tambah. Sampul menampilkan maksimal 80 karakter. Jika nama kosong, bagian penerima tidak muncul.
+
+Gunakan `#to=` agar nama tidak ikut dikirim ke server saat memuat halaman. Tautan lama dengan `?to=` tetap berfungsi. Siapa pun yang menerima tautan bisa membaca dan mengganti namanya. Hindari nomor telepon dan informasi sensitif. Bagikan hanya pesan penerima yang dituju. Simpan daftar lengkap di luar folder situs.
+
 ## Cara Melihat & Menayangkan Website
 
 Untuk membuka undangan di komputer pribadi:

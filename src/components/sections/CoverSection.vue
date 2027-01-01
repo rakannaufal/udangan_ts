@@ -14,8 +14,11 @@
     <!-- Lapisan 2 & 3: Gerbang lengkungan kubah emas, pilar beralur, dan bunga sudut -->
     <ArchFrameOverlay uid="cover" />
 
-    <!-- Zona Aman Konten Tengah Sampul (tanpa kotak nama tamu undangan) -->
-    <div class="relative z-10 flex w-full max-w-[300px] flex-col items-center pt-10">
+    <!-- Zona Aman Konten Tengah Sampul -->
+    <div
+      class="relative z-10 flex w-full max-w-[300px] flex-col items-center pt-10"
+      :class="{ '[@media(max-height:520px)]:pt-2': guestName }"
+    >
       <!-- Foto Pasangan atau Monogram Fallback T & S -->
       <div data-cover-stagger class="mb-4">
         <div
@@ -36,7 +39,7 @@
 
       <p
         data-cover-stagger
-        class="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-gold-dark"
+        class="max-w-[47vw] text-balance font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-gold-dark min-[400px]:tracking-[0.22em]"
       >
         {{ couple.subtitle }}
       </p>
@@ -68,12 +71,19 @@
         {{ venueLabel }}
       </p>
 
+      <div v-if="guestName" data-cover-stagger class="mt-5 w-full max-w-[64vw]">
+        <p class="text-xs font-medium text-ink-muted">Kepada Yth.</p>
+        <p class="mt-1 break-words text-balance font-display text-xl font-bold leading-tight text-sage-dark">
+          <bdi>{{ guestName }}</bdi>
+        </p>
+      </div>
+
       <!-- Tombol Buka Undangan berbingkai emas ganda -->
-      <div data-cover-stagger class="mt-7">
+      <div data-cover-stagger class="max-w-full" :class="guestName ? 'mt-5' : 'mt-7'">
         <button
           type="button"
           @click="$emit('open')"
-          class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-gold/80 bg-sage px-7 py-3 text-sm font-medium tracking-wide text-cream shadow-card ring-1 ring-gold/40 ring-offset-2 ring-offset-cream transition-transform duration-150 hover:bg-sage-dark active:scale-[0.98]"
+          class="inline-flex min-h-[48px] max-w-full items-center justify-center gap-2.5 rounded-full border border-gold/80 bg-sage px-[min(1.75rem,6vw)] py-3 text-sm font-medium tracking-wide text-cream shadow-card ring-1 ring-gold/40 ring-offset-2 ring-offset-cream transition-transform duration-150 hover:bg-sage-dark active:scale-[0.98]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -111,6 +121,10 @@ const props = defineProps({
   venueLabel: {
     type: String,
     required: true,
+  },
+  guestName: {
+    type: String,
+    default: '',
   },
   isOpened: {
     type: Boolean,

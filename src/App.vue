@@ -38,6 +38,7 @@
       <CoverSection
         :couple="invitationConfig.couple"
         :venue-label="`${invitationConfig.location.venueName}, Pekanbaru`"
+        :guest-name="guestName"
         :is-opened="isInvitationOpened"
         :should-animate-stagger="doorsOpening"
         @open="handleOpenInvitation"
@@ -147,11 +148,12 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { invitationConfig } from '@/config/invitation'
 import { useAudioPlayer } from '@/composables/useAudioPlayer'
+import { getGuestName } from '@/utils/guestName'
 
 import IslamicPatternBg from '@/components/ornaments/IslamicPatternBg.vue'
 import DamaskPatternBg from '@/components/ornaments/DamaskPatternBg.vue'
@@ -174,6 +176,12 @@ import InvitedBySection from '@/components/sections/InvitedBySection.vue'
 import ClosingSection from '@/components/sections/ClosingSection.vue'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const guestName = ref(getGuestName(window.location.search, window.location.hash))
+
+function updateGuestName() {
+  guestName.value = getGuestName(window.location.search, window.location.hash)
+}
 
 const { hasAudio, isPlaying, isMuted, playFromUserAction, toggleAudio } =
   useAudioPlayer(invitationConfig.audio.src)
@@ -216,6 +224,8 @@ function handleDoorsOpening() {
 
 function handlePreloaderCompleted() {
   preloaderCompleted.value = true
+  // Short screens can scroll the cover while the main section stays hidden.
+  updateScrollLock(false)
 }
 
 function setupScrollRevealAnimations() {
@@ -323,7 +333,6 @@ function scrollToSection(id) {
 async function handleOpenInvitation() {
   if (!isInvitationOpened.value) {
     isInvitationOpened.value = true
-    updateScrollLock(false)
 
     // Mulai musik latar hanya setelah klik pengguna (kebijakan autoplay peramban)
     if (hasAudio.value) {
@@ -338,19 +347,13 @@ async function handleOpenInvitation() {
   scrollToSection('pembuka')
 }
 
-watch(
-  isInvitationOpened,
-  (opened) => {
-    updateScrollLock(!opened)
-  },
-  { immediate: true }
-)
-
 onMounted(() => {
-  updateScrollLock(!isInvitationOpened.value)
+  updateScrollLock(true)
+  window.addEventListener('hashchange', updateGuestName)
 })
 
 onUnmounted(() => {
+  window.removeEventListener('hashchange', updateGuestName)
   updateScrollLock(false)
   if (scrollCtx) {
     scrollCtx.revert()
